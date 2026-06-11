@@ -1,0 +1,49 @@
+.grid{
+    width:900px;
+    margin:auto;
+    border:2px solid black;
+
+    display:grid;
+    grid-template-columns:180px 1fr 220px;
+    grid-template-rows:60px 250px 40px;
+
+    grid-template-areas:
+        "titulo titulo titulo"
+        "menu contenido publicidad"
+        "pie pie pie";
+}
+
+.titulo{
+    grid-area:titulo;
+    border:1px solid black;
+    text-align:center;
+    line-height:60px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.menu{
+    grid-area:menu;
+    border:1px solid black;
+    text-align:center;
+    padding:10px;
+}
+
+.contenido{
+    grid-area:contenido;
+    border:1px solid black;
+}
+
+.publicidad{
+    grid-area:publicidad;
+    border:1px solid black;
+    padding:10px;
+}
+
+.pie{
+    grid-area:pie;
+    border:1px solid black;
+    text-align:center;
+    line-height:40px;
+    font-weight:bold;
+}

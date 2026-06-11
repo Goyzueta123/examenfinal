@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Examen Final - Juan Perez Lopez</title>
+    <!-- Sin estilos CSS elaborados, solo estructura básica y funcionalidad -->
+</head>
+<body>
+
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+   
+    <tr>
+        <td colspan="3" align="center" bgcolor="#f0f0f0">
+            <h2>EXAMEN FINAL IVAN AMORIN GOYZUETA PACO (parte 1)</h2>
+         </td>
+    </tr>
+    
+    <!-- FILA 2: Contenido principal (MENU | CONTENIDO PÁGINAS | PUBLICIDAD) -->
+    <tr valign="top">
+        <!-- COLUMNA IZQUIERDA: MENU con botones -->
+        <td width="20%" bgcolor="#fafafa">
+            <strong>📋 MENU</strong><br><br>
+            <button id="btnBienvenida" onclick="mostrarBienvenida()">🏆 BIENVENIDA</button>
+            <br><br>
+            <button id="btnPerfil" onclick="mostrarPerfil()">👤 PERFIL</button>
+            <br><br>
+            <small>Selecciona una opción</small>
+        </td>
+        
+        <!-- COLUMNA CENTRAL: CONTENIDO DE LAS PÁGINAS (Bienvenida con carrusel / Perfil con letra I) -->
+        <td width="60%" bgcolor="#ffffff" align="center">
+            <!-- PÁGINA BIENVENIDA: Carrusel con 5 imágenes del Mundial 2026 -->
+            <div id="contenidoBienvenida" style="display: block; width: 100%;">
+                <h3>⚽ BIENVENIDA - MUNDIAL 2026 ⚽</h3>
+                <p>Carrusel oficial con 5 imágenes del Mundial 2026:</p>
+                
+                <!-- CARRUSEL SIMPLE (funcional) -->
+                <div id="carrusel" align="center">
+                    <table border="1" cellpadding="5" cellspacing="0" width="90%">
+                        <tr>
+                            <td align="center">
+                                <div id="imagenCarrusel">
+                                    <img src="https://picsum.photos/id/192/600/350" alt="Mundial 2026" width="600" height="350" id="imgSlide">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="center">
+                                <button onclick="anteriorImagen()">❮ Anterior</button>
+                                <button onclick="siguienteImagen()">Siguiente ❯</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="center">
+                                <!-- Indicadores (dots) -->
+                                <span id="dot1" onclick="irAImagen(0)" style="cursor:pointer;">●</span>
+                                <span id="dot2" onclick="irAImagen(1)" style="cursor:pointer;">●</span>
+                                <span id="dot3" onclick="irAImagen(2)" style="cursor:pointer;">●</span>
+                                <span id="dot4" onclick="irAImagen(3)" style="cursor:pointer;">●</span>
+                                <span id="dot5" onclick="irAImagen(4)" style="cursor:pointer;">●</span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <p><small>Fotos del Mundial 2026 (Estados Unidos, México, Canadá) - 48 selecciones, 16 sedes.</small></p>
+            </div>
+
+            <!-- PÁGINA PERFIL: SOLO LA LETRA "I" PINTADA DE AMARILLO (nada más) -->
+            <div id="contenidoPerfil" style="display: none; width: 100%;">
+                <h3>📋 PERFIL - Ivan Amorin Goyzueta Paco</h3>
+                <p><strong>Primera letra del nombre "Ivan":</strong></p>
+                <!-- Letra I gigante, pintada de amarillo, SOLO ESO -->
+                <div style="font-size: 180px; font-weight: bold; color: #FFD700; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); margin: 40px auto;">
+                    I
+                </div>
+                <p><small>Inicial del nombre "Ivan" - Resaltada en amarillo</small></p>
+                <!-- No hay grilla, solo la letra I según solicitado -->
+            </div>
+        </td>
+        
+        <!-- COLUMNA DERECHA: PUBLICIDAD con imagen animada (GIF animado o animación simple) -->
+        <td width="20%" bgcolor="#f9f9f9" align="center">
+            <strong>📢 PUBLICIDAD</strong><br><br>
+            <!-- Imagen animada: usamos un GIF animado de ejemplo que simula un avatar animado -->
+            <!-- Se coloca una imagen animada real (GIF de un diseñador/avatar animado) -->
+            <div style="text-align:center;">
+                <img src="https://media.giphy.com/media/3o7abB06u9bNzA8LC8/giphy.gif" alt="Avatar animado" width="120" height="120" style="border-radius: 50%;">
+                <br><br>
+                <em>Avatar animado del diseñador</em>
+                <br><br>
+                <small>✨ Creatividad en movimiento ✨</small>
+            </div>
+        </td>
+    </tr>
+</table>
+
+<!-- Footer -->
+<br>
+<table width="100%" border="0" cellpadding="4">
+    <tr>
+        <td align="center" bgcolor="#eeeeee">
+            <strong>Diseñado por: Ivan Amorin Goyzueta Paco, 2026</strong>
+        </td>
+    </tr>
+</table>
+
+<script>
+   
+    const imagenesMundial = [
+        "https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=600&h=350&fit=crop",
+        "https://images.pexels.com/photos/3621104/football-stadium-illuminated-at-night-3621104.jpg?auto=compress&cs=tinysrgb&w=600&h=350&fit=crop",
+        "https://images.pexels.com/photos/47730/the-ball-stadion-football-soccer-47730.jpeg?auto=compress&cs=tinysrgb&w=600&h=350&fit=crop",
+        "https://images.pexels.com/photos/316210/pexels-photo-316210.jpeg?auto=compress&cs=tinysrgb&w=600&h=350&fit=crop",
+        "https://images.pexels.com/photos/163449/football-soccer-field-stadium-163449.jpeg?auto=compress&cs=tinysrgb&w=600&h=350&fit=crop"
+    ];
+    
+    let indiceActual = 0;
+    const totalImagenes = imagenesMundial.length;
+    
+    const imgSlide = document.getElementById("imgSlide");
+    
+    function actualizarCarrusel() {
+        if (imgSlide) {
+            imgSlide.src = imagenesMundial[indiceActual];
+            imgSlide.alt = "Mundial 2026 - Imagen " + (indiceActual + 1);
+        }
+        // Actualizar los puntos (dots)
+        for (let i = 0; i < totalImagenes; i++) {
+            const dot = document.getElementById("dot" + (i+1));
+            if (dot) {
+                if (i === indiceActual) {
+                    dot.style.fontWeight = "bold";
+                    dot.style.fontSize = "26px";
+                    dot.style.color = "#d35400";
+                } else {
+                    dot.style.fontWeight = "normal";
+                    dot.style.fontSize = "18px";
+                    dot.style.color = "black";
+                }
+            }
+        }
+    }
+    
+    function siguienteImagen() {
+        indiceActual = (indiceActual + 1) % totalImagenes;
+        actualizarCarrusel();
+    }
+    
+    function anteriorImagen() {
+        indiceActual = (indiceActual - 1 + totalImagenes) % totalImagenes;
+        actualizarCarrusel();
+    }
+    
+    function irAImagen(indice) {
+        if (indice >= 0 && indice < totalImagenes) {
+            indiceActual = indice;
+            actualizarCarrusel();
+        }
+    }
+    
+    // Funciones para mostrar/ocultar las páginas (Bienvenida / Perfil)
+    function mostrarBienvenida() {
+        document.getElementById("contenidoBienvenida").style.display = "block";
+        document.getElementById("contenidoPerfil").style.display = "none";
+        actualizarCarrusel();  // refrescar imagen actual
+    }
+    
+    function mostrarPerfil() {
+        document.getElementById("contenidoBienvenida").style.display = "none";
+        document.getElementById("contenidoPerfil").style.display = "block";
+    }
+    
+    // Inicialización al cargar la página
+    window.onload = function() {
+        actualizarCarrusel();
+        
+        // Asegurar que los botones tengan los eventos definidos
+        const btnBienvenida = document.getElementById("btnBienvenida");
+        const btnPerfil = document.getElementById("btnPerfil");
+        if (btnBienvenida) btnBienvenida.onclick = mostrarBienvenida;
+        if (btnPerfil) btnPerfil.onclick = mostrarPerfil;
+        
+        // Avance automático cada 6 segundos (solo si la sección bienvenida está visible)
+        setInterval(function() {
+            const contenidoBienvenida = document.getElementById("contenidoBienvenida");
+            if (contenidoBienvenida && contenidoBienvenida.style.display === "block") {
+                siguienteImagen();
+            }
+        }, 6000);
+    };
+</script>
+
+
+</body>
+</html>
